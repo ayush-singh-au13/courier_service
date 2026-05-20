@@ -1,0 +1,63 @@
+services:
+
+  app: 
+    build: .
+    container_name: node_app
+    restart: always
+    ports:
+      - "5500:5500"
+    depends_on:
+      - mongodb
+      - redis
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  worker:
+    build: .
+    container_name: node_worker
+    restart: always
+    depends_on:
+      - mongodb
+      - redis
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  mongodb:
+    image: mongo:8.0
+    container_name: mongod
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:7.2
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  redis_insight:
+    image: redis/redisinsight:latest
+    container_name: redis_insight
+    restart: always
+    ports:
+      - "5540:5540"
+    volumes:
+      - redis_insight_data:/data
+
+
+  
+volumes:
+  mongodb_data:
+  redis_data:
+  redis_insight_data:

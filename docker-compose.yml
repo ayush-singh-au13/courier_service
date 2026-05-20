@@ -19,6 +19,7 @@ services:
     build: .
     container_name: node_worker
     restart: always
+    command: npm run worker
     depends_on:
       - mongodb
       - redis

@@ -10,9 +10,9 @@ const num = (value, fallback) => {
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: num(process.env.PORT, 5500),
-  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/courier_integration',
+  mongodbUri: process.env.MONGODB_URI || 'mongodb://mongodb:27017/courier_integration',
   redis: {
-    host: process.env.REDIS_HOST || '127.0.0.1',
+    host: process.env.REDIS_HOST || 'redis',
     port: num(process.env.REDIS_PORT, 6379),
     password: process.env.REDIS_PASSWORD || undefined,
   },

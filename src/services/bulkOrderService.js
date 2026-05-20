@@ -21,7 +21,7 @@ export async function enqueueBulkOrders(orders, requestId) {
   });
 
   const queue = getBulkOrderQueue();
-  await queue.add(
+  const job = await queue.add(
     'process-batch',
     { batchId, orders, requestId },
     { jobId: batchId, removeOnComplete: 100, removeOnFail: 50 }
